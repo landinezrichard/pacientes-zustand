@@ -1,8 +1,12 @@
 import { useForm } from "react-hook-form";
 import Error from "./Error";
 import type { DraftPatient } from "../types";
+import { usePatientStore } from "../store";
 
 export default function PatientForm() {
+  // const { addPatient } = usePatientStore();
+  const addPatient = usePatientStore(state => state.addPatient);
+
   const {
     register,
     handleSubmit,
@@ -10,7 +14,8 @@ export default function PatientForm() {
   } = useForm<DraftPatient>();
 
   const registerPatient = (data: DraftPatient) => {
-    console.log("Data formulario paciente: ", data);
+    // console.log("Data formulario paciente: ", data);
+    addPatient(data);
   };
 
   return (
@@ -58,9 +63,7 @@ export default function PatientForm() {
             })}
           />
 
-          {errors.caretaker && (
-            <Error>{errors.caretaker?.message}</Error>
-          )}
+          {errors.caretaker && <Error>{errors.caretaker?.message}</Error>}
         </div>
 
         <div className="mb-5">
@@ -113,9 +116,7 @@ export default function PatientForm() {
             })}
           ></textarea>
 
-          {errors.symptoms && (
-            <Error>{errors.symptoms?.message}</Error>
-          )}
+          {errors.symptoms && <Error>{errors.symptoms?.message}</Error>}
         </div>
 
         <input
