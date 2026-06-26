@@ -10,12 +10,14 @@ export default function PatientForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors }, reset,
   } = useForm<DraftPatient>();
 
   const registerPatient = (data: DraftPatient) => {
     // console.log("Data formulario paciente: ", data);
     addPatient(data);
+
+    reset();
   };
 
   return (
