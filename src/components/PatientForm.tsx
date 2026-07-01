@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from 'react-toastify';
 import Error from "./Error";
 import type { DraftPatient } from "../types";
 import { usePatientStore } from "../store";
@@ -45,8 +46,10 @@ export default function PatientForm() {
     const payload = { ...data };
     if (activeId) {
       updatePatient(payload);
+      toast.success("Paciente actualizado correctamente");
     } else {
       addPatient(payload);
+      toast.success("Paciente agregado correctamente");
     }
 
     // reset();
