@@ -16,7 +16,7 @@ export default function PatientForm() {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
+    // reset,
     setValue,
   } = useForm<DraftPatient>({
     defaultValues: {
